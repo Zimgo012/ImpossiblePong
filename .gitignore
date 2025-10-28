@@ -1,0 +1,54 @@
+# Unreal Engine .gitignore
+
+# Binaries
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+
+# RIDER
+*.idea/*
+
+# User-specific files
+*.suo
+*.user
+*.userprefs
+*.sln.docstates
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+
+# Mac files
+.DS_Store
+
+# Compiled data
+*.pdb
+*.idb
+*.log
+*.tlog
+
+# Backup and autosave files
+*_Backup*.umap
+*_Backup*.uasset
+*.autosave
+
+# Plugins and engine folders that should not be tracked
+Plugins/*/Intermediate/
+Plugins/*/Binaries/
+
+# Ignore generated Visual Studio files
+.vs/
+.vscode/
+
+# Ignore packaged builds
+PackagedBuilds/
+
+# Ignore project-specific binaries
+YourProjectName/Binaries/
+YourProjectName/Intermediate/
+
+# Optional: keep Config and Content
+!Config/
+!Content/
