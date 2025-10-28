@@ -18,8 +18,6 @@ APaddle::APaddle()
 	
 	RootComponent = PaddleCollision;
 	PaddleMesh->SetupAttachment(PaddleCollision);
-
-	
 }
 
 // Called when the game starts or when spawned
@@ -42,5 +40,3 @@ void APaddle::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 
 }
-
-
