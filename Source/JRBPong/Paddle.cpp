@@ -18,25 +18,22 @@ APaddle::APaddle()
 	
 	RootComponent = PaddleCollision;
 	PaddleMesh->SetupAttachment(PaddleCollision);
+	
 }
 
 // Called when the game starts or when spawned
 void APaddle::BeginPlay()
 {
 	Super::BeginPlay();
-	
+
+	bounceToWin = 0;
 }
 
 // Called every frame
 void APaddle::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-
+	
 }
 
-// Called to bind functionality to input
-void APaddle::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
-{
-	Super::SetupPlayerInputComponent(PlayerInputComponent);
 
-}

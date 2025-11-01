@@ -19,7 +19,7 @@ ABall::ABall()
 	BallCollision -> SetSimulatePhysics(true);
 	BallCollision -> SetCollisionProfileName("Actor");
 	BallCollision -> SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
-	BallCollision->SetCollisionProfileName(TEXT("BlockAll"));
+	BallCollision->SetCollisionProfileName(TEXT("BlockAllDynamic"));
 
 
 	RootComponent = BallCollision;
@@ -37,6 +37,8 @@ void ABall::BeginPlay()
 	BallDirection = FVector(0.f, -1.f, 0.f);
 
 	BallCollision -> OnComponentHit.AddDynamic(this, &ABall::OnBallHit);
+
+	InitPos = GetActorLocation();
 	
 }
 
@@ -136,6 +138,13 @@ void ABall::OnBallHit(UPrimitiveComponent* HitComp, AActor* OtherActor,
 		*OtherActor->GetName(),
 		*Hit.ImpactNormal.ToString(),
 		*BallDirection.ToString());
+}
+
+void ABall::ResetBall()
+{
+	SetActorLocation(InitPos);
+	CurrentBallSpeed = StartingBallSpeed;
+	
 }
 
 
