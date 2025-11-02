@@ -24,7 +24,7 @@ class JRBPONG_API ABall : public AActor
 	FVector BallDirection;
 
 	FVector InitPos;
-	
+
 	
 public:	
 	// Sets default values for this actor's properties
@@ -47,6 +47,12 @@ public:
 	
 	UPROPERTY(EditAnywhere)
 	class USphereComponent* BallCollision;
+	
+	UPROPERTY(EditAnywhere)
+	int BounceToWin = 10;
+
+	UPROPERTY(EditAnywhere)
+	int TotalBounces = 0;
 
 	UFUNCTION()
 	void OnBallHit(UPrimitiveComponent* HitComp, AActor* OtherActor,
@@ -54,4 +60,6 @@ public:
 				   const FHitResult& Hit);
 
 	void ResetBall();
+
+	
 };	

@@ -26,7 +26,6 @@ void APaddle::BeginPlay()
 {
 	Super::BeginPlay();
 
-	bounceToWin = 0;
 }
 
 // Called every frame

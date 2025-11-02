@@ -116,7 +116,7 @@ void ABall::OnBallHit(UPrimitiveComponent* HitComp, AActor* OtherActor,
 
 		BallDirection = BallDirection.GetSafeNormal();
 		CurrentBallSpeed += BallSpeedUpIncrement;
-
+		TotalBounces++;
 		if (GEngine)
 		{
 			FString currentSpeed = FString::Printf(TEXT("CurrentBallSpeed: %.2f"), CurrentBallSpeed);
@@ -142,8 +142,11 @@ void ABall::OnBallHit(UPrimitiveComponent* HitComp, AActor* OtherActor,
 
 void ABall::ResetBall()
 {
+
 	SetActorLocation(InitPos);
 	CurrentBallSpeed = StartingBallSpeed;
+	TotalBounces = 0;
+
 	
 }
 

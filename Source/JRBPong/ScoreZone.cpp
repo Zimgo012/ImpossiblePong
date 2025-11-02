@@ -47,8 +47,7 @@ void AScoreZone::ScoreOverlap(AActor* OtherActor)
 	{
 		if (ScoringPaddle)
 		{
-			ScoringPaddle->bounceToWin++;
-
+			
 			BallRef -> ResetBall();
 		}
 	}

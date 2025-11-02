@@ -24,10 +24,6 @@ public:
 	virtual void Tick(float DeltaTime) override;
 
 	// Called to bind functionality to input
-	
-
-	UPROPERTY(VisibleAnywhere)
-	int bounceToWin;
 
 
 private:
