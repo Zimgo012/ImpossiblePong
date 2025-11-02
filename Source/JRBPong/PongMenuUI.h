@@ -13,5 +13,32 @@ UCLASS()
 class JRBPONG_API UPongMenuUI : public UUserWidget
 {
 	GENERATED_BODY()
+
+public:
+	virtual bool Initialize() override;
+
+protected:
+
+	UPROPERTY(meta = (BindWidget))
+	class UButton* PlayButton;
+
+	UPROPERTY(meta = (BindWidget))
+	class UButton* QuitButton;
+
+	UPROPERTY(meta = (BindWidget))
+	class UButton* CreditsButton;
+
+public:
+	UFUNCTION()
+	void OnPlayButtonClicked();
+
+	UFUNCTION()
+	void OnQuitButtonClicked();
+
+	UFUNCTION()
+	void OnCreditsButtonClicked();
+
+	/** Animation Stuff Below Here*/
+	
 	
 };
