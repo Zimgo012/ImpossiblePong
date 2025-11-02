@@ -13,5 +13,4 @@ UCLASS()
 class JRBPONG_API APongGameMode : public AGameModeBase
 {
 	GENERATED_BODY()
-	
 };
