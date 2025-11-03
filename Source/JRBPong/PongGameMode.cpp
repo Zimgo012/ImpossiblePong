@@ -70,10 +70,10 @@ void APongGameMode::HandleGameOver(bool bPlayerWon)
 		if (WonWidgetInstance)
 			WonWidgetInstance->AddToViewport();
 	}
-	// else if (!bPlayerWon && LostWidget)
-	// {
-	// 	LostWidgetInstance = CreateWidget<UInGameLostWidget>(PC, LostWidget);
-	// 	if (LostWidgetInstance)
-	// 		LostWidgetInstance->AddToViewport();
-	// }
+	else if (!bPlayerWon && LostWidget)
+	{
+		LostWidgetInstance = CreateWidget<UInGameLostWidget>(PlayerController, LostWidget);
+		if (LostWidgetInstance)
+			LostWidgetInstance->AddToViewport();
+	}
 }

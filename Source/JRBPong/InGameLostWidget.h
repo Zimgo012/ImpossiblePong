@@ -14,4 +14,18 @@ class JRBPONG_API UInGameLostWidget : public UUserWidget
 {
 	GENERATED_BODY()
 	
+public:
+	virtual bool Initialize() override;
+
+	UFUNCTION()
+	void OnQuitClicked();
+
+	UFUNCTION()
+	void OnStartOverButtonClicked();
+
+	UPROPERTY(meta = (BindWidget))
+	class UButton* QuitButton;
+
+	UPROPERTY(meta = (BindWidget))
+	class UButton* StartOverButton;
 };

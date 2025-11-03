@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "InGamePausedWidget.h"
 #include  "InGameWonWidget.h"
+#include "InGameLostWidget.h"
 #include "GameFramework/GameModeBase.h"
 #include "PongGameMode.generated.h"
 
@@ -32,9 +33,8 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "UI")
 	TSubclassOf<UInGameWonWidget> WonWidget;
 
-	//Lose widget here
-	// UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "UI")
-	// TSubclassOf<UInGameLos> WonWidget2;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "UI")
+	TSubclassOf<UInGameLostWidget> LostWidget;
 
 private:
 	UPROPERTY()
@@ -43,6 +43,6 @@ private:
 	UPROPERTY()
 	UInGameWonWidget* WonWidgetInstance;
 
-	// UPROPERTY()
-	
+	UPROPERTY()
+	UInGameLostWidget* LostWidgetInstance;
 };

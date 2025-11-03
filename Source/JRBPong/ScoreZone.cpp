@@ -4,6 +4,8 @@
 #include "ScoreZone.h"
 #include "Paddle.h"
 #include "PongGameMode.h"
+#include "AIPaddle.h"
+#include "PlayerPaddle.h"
 #include "Components/BoxComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Ball.h"
@@ -68,13 +70,23 @@ void AScoreZone::ScoreOverlapBegin(
 	ABall* BallRef = Cast<ABall>(OtherActor);
 	if (!BallRef) return;
 
-	// 🔹 Get the current GameMode
 	APongGameMode* GameMode = Cast<APongGameMode>(UGameplayStatics::GetGameMode(GetWorld()));
 	if (!GameMode) return;
 
-	// 🔹 If this is the player’s goal → they lose; otherwise, they win.
-	bool bPlayerWon = !bIsPlayerGoal;
-	GameMode->HandleGameOver(bPlayerWon);
+	if (Cast<APlayerPaddle>(ScoringPaddle))
+	{
+		GameMode->HandleGameOver(true);  // Player wins
+
+		//Add winning to GameState
+
+		
+	}
+	else if (Cast<AAIPaddle>(ScoringPaddle))
+	{
+		GameMode->HandleGameOver(false); // Player loses
+	}
+	
+
 	// ScoreOverlap(OtherActor);
 }
 
