@@ -3,7 +3,9 @@
 
 #include "ScoreZone.h"
 #include "Paddle.h"
+#include "PongGameMode.h"
 #include "Components/BoxComponent.h"
+#include "Kismet/GameplayStatics.h"
 #include "Ball.h"
 
 // Sets default values
@@ -63,7 +65,16 @@ void AScoreZone::ScoreOverlapBegin(
 )
 {
 	if (!OtherActor || OtherActor == this) return;
+	ABall* BallRef = Cast<ABall>(OtherActor);
+	if (!BallRef) return;
 
-	ScoreOverlap(OtherActor);
+	// 🔹 Get the current GameMode
+	APongGameMode* GameMode = Cast<APongGameMode>(UGameplayStatics::GetGameMode(GetWorld()));
+	if (!GameMode) return;
+
+	// 🔹 If this is the player’s goal → they lose; otherwise, they win.
+	bool bPlayerWon = !bIsPlayerGoal;
+	GameMode->HandleGameOver(bPlayerWon);
+	// ScoreOverlap(OtherActor);
 }
 

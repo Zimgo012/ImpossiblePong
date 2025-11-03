@@ -3,14 +3,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "InGameWidget.h"
-#include "InGamePauseWidget.generated.h"
+#include "Blueprint/UserWidget.h"
+#include "InGameLostWidget.generated.h"
 
 /**
  * 
  */
 UCLASS()
-class JRBPONG_API UInGamePauseWidget : public UInGameWidget
+class JRBPONG_API UInGameLostWidget : public UUserWidget
 {
 	GENERATED_BODY()
 	

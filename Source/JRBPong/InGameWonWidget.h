@@ -13,5 +13,20 @@ UCLASS()
 class JRBPONG_API UInGameWonWidget : public UInGameWidget
 {
 	GENERATED_BODY()
-	
+
+protected:
+
+	virtual bool Initialize() override;
+
+	UFUNCTION()
+	void OnQuitClicked();
+
+	UFUNCTION()
+	void OnStartOverButtonClicked();
+
+	UPROPERTY(meta = (BindWidget))
+	class UButton* QuitButton;
+
+	UPROPERTY(meta = (BindWidget))
+	class UButton* StartOverButton;
 };
