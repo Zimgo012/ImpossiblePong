@@ -2,12 +2,15 @@
 
 #include "MyPlayerController.h"
 #include "Paddle.h"
+#include "PongGameMode.h"
+#include "Kismet/GameplayStatics.h"
 
 void AMyPlayerController::SetupInputComponent()
 {
 	Super::SetupInputComponent();
 
 	InputComponent-> BindAxis("MoveVertical", this, &AMyPlayerController::MoveVertical);
+	InputComponent-> BindAction("PauseGame", IE_Pressed, this, &AMyPlayerController::PauseGame);
 }
 
 void AMyPlayerController::MoveVertical(float Value)
@@ -19,5 +22,14 @@ void AMyPlayerController::MoveVertical(float Value)
 		{
 			Paddle->AddMovementInput(FVector(Value, 0.f, 0.f));
 		}
+	}
+}
+
+void AMyPlayerController::PauseGame()
+{
+	APongGameMode* PongGameMode = Cast<APongGameMode>(UGameplayStatics::GetGameMode(this));
+	if (PongGameMode)
+	{
+		PongGameMode->TogglePauseMenu();
 	}
 }

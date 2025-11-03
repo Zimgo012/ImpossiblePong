@@ -18,5 +18,7 @@ protected:
 	virtual void SetupInputComponent() override;
 
 	void MoveVertical(float Value);
+
+	void PauseGame();
 };
 
