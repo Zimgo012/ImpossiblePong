@@ -4,6 +4,7 @@
 #include "ScoreZone.h"
 #include "Paddle.h"
 #include "PongGameMode.h"
+#include "PongGameInstance.h"
 #include "AIPaddle.h"
 #include "PlayerPaddle.h"
 #include "Components/BoxComponent.h"
@@ -68,17 +69,19 @@ void AScoreZone::ScoreOverlapBegin(
 {
 	if (!OtherActor || OtherActor == this) return;
 	ABall* BallRef = Cast<ABall>(OtherActor);
-	if (!BallRef) return;
+	if (!BallRef || BallRef->bHasScored) return;
+
+	BallRef->bHasScored = true;  
 
 	APongGameMode* GameMode = Cast<APongGameMode>(UGameplayStatics::GetGameMode(GetWorld()));
 	if (!GameMode) return;
+	UPongGameInstance* GI = Cast<UPongGameInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
+	if (!GI) return;
 
 	if (Cast<APlayerPaddle>(ScoringPaddle))
 	{
+		GI->AddWin();   
 		GameMode->HandleGameOver(true);  // Player wins
-
-		//Add winning to GameState
-
 		
 	}
 	else if (Cast<AAIPaddle>(ScoringPaddle))

@@ -6,6 +6,12 @@
 #include "InGameWonWidget.h"
 #include "Kismet/GameplayStatics.h"
 #include "Blueprint/UserWidget.h"
+#include "PongGameState.h"
+
+APongGameMode::APongGameMode()
+{
+	GameStateClass = APongGameState::StaticClass();
+}
 
 void APongGameMode::BeginPlay()
 {
@@ -57,8 +63,12 @@ void APongGameMode::HandleGameOver(bool bPlayerWon)
 {
 	UWorld* World = GetWorld();
 	if (!World) return;
+	
 	APlayerController* PlayerController = World->GetFirstPlayerController();
 	if (!PlayerController) return;
+	
+	APongGameState* GameState = Cast<APongGameState>(UGameplayStatics::GetGameState(World));
+	if (!GameState) return;
 
 	UGameplayStatics::SetGamePaused(World, true);
 	PlayerController->bShowMouseCursor = true;
@@ -66,9 +76,14 @@ void APongGameMode::HandleGameOver(bool bPlayerWon)
 
 	if (bPlayerWon && WonWidget)
 	{
-		WonWidgetInstance = CreateWidget<UInGameWonWidget>(PlayerController, WonWidget);
-		if (WonWidgetInstance)
-			WonWidgetInstance->AddToViewport();
+
+		if (!WonWidgetInstance) 
+		{
+			WonWidgetInstance = CreateWidget<UInGameWonWidget>(PlayerController, WonWidget);
+			if (WonWidgetInstance)
+				WonWidgetInstance->AddToViewport();
+		}
+		WonWidgetInstance->UpdateWinText();
 	}
 	else if (!bPlayerWon && LostWidget)
 	{

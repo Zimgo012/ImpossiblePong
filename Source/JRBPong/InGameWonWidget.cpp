@@ -3,7 +3,9 @@
 
 #include "InGameWonWidget.h"
 #include "Components/Button.h"
+#include "Components/TextBlock.h"
 #include "Kismet/GameplayStatics.h"
+#include "PongGameInstance.h"
 
 
 bool UInGameWonWidget::Initialize()
@@ -14,6 +16,7 @@ bool UInGameWonWidget::Initialize()
 	if (StartOverButton)
 		StartOverButton->OnClicked.AddDynamic(this, &UInGameWonWidget::OnStartOverButtonClicked);
 
+	UpdateWinText();
 	return true;
 }
 
@@ -25,21 +28,31 @@ void UInGameWonWidget::OnQuitClicked()
 
 void UInGameWonWidget::OnStartOverButtonClicked()
 {
-	APlayerController* PC = UGameplayStatics::GetPlayerController(GetWorld(), 0);
-
-	// Make sure game is unpaused first
+	// Unpause
 	UGameplayStatics::SetGamePaused(GetWorld(), false);
 
-	// Restore input mode and hide cursor
+	// Restore player input
+	APlayerController* PC = UGameplayStatics::GetPlayerController(GetWorld(), 0);
 	if (PC)
 	{
 		PC->SetShowMouseCursor(false);
 		PC->SetInputMode(FInputModeGameOnly());
 	}
 
-	// Remove the pause menu widget
 	RemoveFromParent();
 
-	// Reload the current level
+	// Reload level
 	UGameplayStatics::OpenLevel(GetWorld(), FName("PongLevel"));
+}
+
+
+void UInGameWonWidget::UpdateWinText()
+{
+	if (!WinNumberText) return;
+
+	UPongGameInstance* GI = Cast<UPongGameInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
+	if (!GI) return;
+
+	FString WinText = FString::Printf(TEXT("%d"), GI->PlayerWins);
+	WinNumberText->SetText(FText::FromString(WinText));
 }

@@ -6,18 +6,20 @@
 #include "InGamePausedWidget.h"
 #include  "InGameWonWidget.h"
 #include "InGameLostWidget.h"
-#include "GameFramework/GameModeBase.h"
+#include "GameFramework/GameMode.h"
 #include "PongGameMode.generated.h"
 
 /**
  * 
  */
 UCLASS()
-class JRBPONG_API APongGameMode : public AGameModeBase
+class JRBPONG_API APongGameMode : public AGameMode
 {
 	GENERATED_BODY()
 
 public:
+	APongGameMode();
+	
 	virtual void BeginPlay() override;
 
 	UFUNCTION()

@@ -29,4 +29,11 @@ protected:
 
 	UPROPERTY(meta = (BindWidget))
 	class UButton* StartOverButton;
+
+	UPROPERTY(meta = (BindWidget))
+	class UTextBlock* WinNumberText;
+
+public:
+	UFUNCTION(BlueprintCallable)
+	void UpdateWinText();
 };

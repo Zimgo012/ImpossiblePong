@@ -56,7 +56,6 @@ void ABall::MoveBall(float DeltaTime)
 	SetActorLocation(NewLocation, true);
 
 	// ---- ROTATION LOGIC ----
-	// Ensure you have a mesh component called BallMesh (or whatever your visible mesh is)
 	if (!BallMesh) return;
 
 	// Normalize movement direction
@@ -70,8 +69,6 @@ void ABall::MoveBall(float DeltaTime)
 	// Convert traveled distance to rotation in degrees
 	float RotationAngle = (CurrentBallSpeed * DeltaTime / Circumference) * 360.f;
 
-	// Create rotation delta: pitch and roll depend on direction
-	// (Negative pitch to make rotation match forward roll)
 	FRotator RotationDelta(MovementDir.Y * -RotationAngle, 0.f, MovementDir.X * RotationAngle);
 
 	// Apply rotation to the visible mesh
@@ -110,7 +107,7 @@ void ABall::OnBallHit(UPrimitiveComponent* HitComp, AActor* OtherActor,
 
 		// --- Determine which direction is "forward" ---
 		// Assuming the paddle faces +Y (ball comes from +Y toward -Y)
-		// If your paddle faces X instead, swap X <-> Y in next 2 lines
+		// If  paddle faces X instead, swap X <-> Y in next 2 lines
 		BallDirection.X = FMath::Sin(Radians);
 		BallDirection.Y = (BallDirection.Y > 0) ? -FMath::Cos(Radians) : FMath::Cos(Radians);
 
@@ -129,15 +126,10 @@ void ABall::OnBallHit(UPrimitiveComponent* HitComp, AActor* OtherActor,
 		BallDirection = FMath::GetReflectionVector(BallDirection, Hit.ImpactNormal);
 		BallDirection = BallDirection.GetSafeNormal();
 
-		// Optional: add slight randomness to avoid getting stuck
+		//add slight randomness to avoid getting stuck
 		BallDirection.X += FMath::FRandRange(-0.05f, 0.05f);
 		BallDirection = BallDirection.GetSafeNormal();
 	}
-
-	UE_LOG(LogTemp, Warning, TEXT("Hit %s | Normal: %s | NewDir: %s"),
-		*OtherActor->GetName(),
-		*Hit.ImpactNormal.ToString(),
-		*BallDirection.ToString());
 }
 
 void ABall::ResetBall()

@@ -61,5 +61,7 @@ public:
 
 	void ResetBall();
 
+	UPROPERTY()
+	bool bHasScored = false;
 	
 };	
