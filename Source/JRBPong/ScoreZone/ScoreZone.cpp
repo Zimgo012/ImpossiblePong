@@ -2,14 +2,14 @@
 
 
 #include "ScoreZone.h"
-#include "Paddle.h"
-#include "PongGameMode.h"
-#include "PongGameInstance.h"
-#include "AIPaddle.h"
-#include "PlayerPaddle.h"
+#include "../Paddle/Paddle.h"
+#include "../GameMode/PongGameMode.h"
+#include "../GameInstance/PongGameInstance.h"
+#include "../Paddle/AIPaddle.h"
+#include "../Paddle/PlayerPaddle.h"
 #include "Components/BoxComponent.h"
 #include "Kismet/GameplayStatics.h"
-#include "Ball.h"
+#include "../Ball/Ball.h"
 
 // Sets default values
 AScoreZone::AScoreZone()

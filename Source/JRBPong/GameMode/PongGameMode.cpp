@@ -2,11 +2,11 @@
 
 
 #include "PongGameMode.h"
-#include "InGamePausedWidget.h"
-#include "InGameWonWidget.h"
+#include "../Widget/InGamePausedWidget.h"
+#include "../Widget/InGameWonWidget.h"
 #include "Kismet/GameplayStatics.h"
 #include "Blueprint/UserWidget.h"
-#include "PongGameState.h"
+#include "../GameState/PongGameState.h"
 
 APongGameMode::APongGameMode()
 {

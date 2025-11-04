@@ -5,7 +5,7 @@
 #include "Components/Button.h"
 #include "Components/TextBlock.h"
 #include "Kismet/GameplayStatics.h"
-#include "PongGameInstance.h"
+#include "../GameInstance/PongGameInstance.h"
 
 
 bool UInGameWonWidget::Initialize()

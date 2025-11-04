@@ -3,10 +3,10 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GameStartCounterWidget.h"
-#include "InGamePausedWidget.h"
-#include  "InGameWonWidget.h"
-#include "InGameLostWidget.h"
+#include "../Widget/GameStartCounterWidget.h"
+#include "../Widget/InGamePausedWidget.h"
+#include  "../Widget/InGameWonWidget.h"
+#include "../Widget/InGameLostWidget.h"
 #include "GameFramework/GameMode.h"
 #include "PongGameMode.generated.h"
 

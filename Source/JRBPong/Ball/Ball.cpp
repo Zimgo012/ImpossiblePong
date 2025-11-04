@@ -3,7 +3,7 @@
 
 #include "Ball.h"
 #include "Components/SphereComponent.h"
-#include "Paddle.h"
+#include "../Paddle//Paddle.h"
 
 #include "Components/BoxComponent.h"
 

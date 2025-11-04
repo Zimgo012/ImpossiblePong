@@ -2,7 +2,7 @@
 
 
 #include "CreditsGameMode.h"
-#include "PongMenuUI.h"
+#include "../Widget/PongMenuUI.h"
 
 
 void ACreditsGameMode::BeginPlay()

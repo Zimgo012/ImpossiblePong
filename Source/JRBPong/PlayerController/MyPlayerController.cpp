@@ -1,8 +1,8 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #include "MyPlayerController.h"
-#include "Paddle.h"
-#include "PongGameMode.h"
+#include "../Paddle/Paddle.h"
+#include "../GameMode/PongGameMode.h"
 #include "Kismet/GameplayStatics.h"
 
 void AMyPlayerController::SetupInputComponent()
