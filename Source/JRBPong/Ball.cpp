@@ -114,11 +114,13 @@ void ABall::OnBallHit(UPrimitiveComponent* HitComp, AActor* OtherActor,
 		BallDirection = BallDirection.GetSafeNormal();
 		CurrentBallSpeed += BallSpeedUpIncrement;
 		TotalBounces++;
-		if (GEngine)
-		{
-			FString currentSpeed = FString::Printf(TEXT("CurrentBallSpeed: %.2f"), CurrentBallSpeed);
-			GEngine->AddOnScreenDebugMessage(2, 10.f, FColor::Red, currentSpeed);
-		}
+
+		// -- Debug Message --
+		// if (GEngine)
+		// {
+		// 	FString currentSpeed = FString::Printf(TEXT("CurrentBallSpeed: %.2f"), CurrentBallSpeed);
+		// 	GEngine->AddOnScreenDebugMessage(2, 10.f, FColor::Red, currentSpeed);
+		// }
 	}
 	else
 	{

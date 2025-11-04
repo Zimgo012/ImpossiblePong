@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "GameStartCounterWidget.h"
 #include "InGamePausedWidget.h"
 #include  "InGameWonWidget.h"
 #include "InGameLostWidget.h"
@@ -38,6 +39,9 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "UI")
 	TSubclassOf<UInGameLostWidget> LostWidget;
 
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "UI")
+	TSubclassOf<UGameStartCounterWidget> CountdownWidget;
+
 private:
 	UPROPERTY()
 	UInGamePausedWidget* PauseMenuWidgetInstance;
@@ -47,4 +51,16 @@ private:
 
 	UPROPERTY()
 	UInGameLostWidget* LostWidgetInstance;
+
+	UPROPERTY()
+	UGameStartCounterWidget* CountdownWidgetInstance;
+	
+	TWeakPtr<FTSTicker::FDelegateHandle> CountdownTickerHandle;
+	double LastTickTime;
+	TArray<FString> CountdownTexts;
+	int CountdownIndex = 0;
+
+	void StartCountDown();
+	void HandleCountdownTick();
+	
 };

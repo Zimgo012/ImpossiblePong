@@ -16,6 +16,7 @@ APongGameMode::APongGameMode()
 void APongGameMode::BeginPlay()
 {
 	Super::BeginPlay();
+	StartCountDown();
 }
 
 void APongGameMode::TogglePauseMenu()
@@ -90,5 +91,77 @@ void APongGameMode::HandleGameOver(bool bPlayerWon)
 		LostWidgetInstance = CreateWidget<UInGameLostWidget>(PlayerController, LostWidget);
 		if (LostWidgetInstance)
 			LostWidgetInstance->AddToViewport();
+	}
+}
+
+void APongGameMode::StartCountDown()
+{
+	UWorld* World = GetWorld();
+	if (!World) return;
+
+	
+	UGameplayStatics::SetGamePaused(World, true);
+
+
+	if (!CountdownWidgetInstance && CountdownWidget)
+	{
+		CountdownWidgetInstance = CreateWidget<UGameStartCounterWidget>(World, CountdownWidget);
+		if (CountdownWidgetInstance)
+			CountdownWidgetInstance->AddToViewport();
+	}
+
+
+	CountdownTexts = { TEXT("Ready"), TEXT("Get set"), TEXT("GO!") };
+	CountdownIndex = 0;
+	LastTickTime = FPlatformTime::Seconds();
+
+	
+	FTSTicker::GetCoreTicker().AddTicker(
+		FTickerDelegate::CreateWeakLambda(this, [this](float DeltaTime)
+		{
+			double CurrentTime = FPlatformTime::Seconds();
+			if (CurrentTime - LastTickTime >= 1.0)
+			{
+				HandleCountdownTick();
+				LastTickTime = CurrentTime;
+			}
+			return CountdownIndex < CountdownTexts.Num(); 
+		})
+	);
+}
+
+void APongGameMode::HandleCountdownTick()
+{
+	if (!CountdownWidgetInstance || !CountdownWidgetInstance->Number)
+		return;
+
+
+	if (CountdownIndex < CountdownTexts.Num())
+	{
+		CountdownWidgetInstance->Number->SetText(FText::FromString(CountdownTexts[CountdownIndex]));
+		CountdownIndex++;
+
+		
+		if (CountdownIndex == CountdownTexts.Num())
+		{
+			double GoStartTime = FPlatformTime::Seconds();
+
+			FTSTicker::GetCoreTicker().AddTicker(
+				FTickerDelegate::CreateWeakLambda(this, [this, GoStartTime](float DeltaTime)
+				{
+					if (FPlatformTime::Seconds() - GoStartTime >= 1.0)
+					{
+						if (CountdownWidgetInstance)
+						{
+							CountdownWidgetInstance->RemoveFromParent();
+							CountdownWidgetInstance = nullptr;
+						}
+						UGameplayStatics::SetGamePaused(GetWorld(), false);
+						return false; 
+					}
+					return true; 
+				})
+			);
+		}
 	}
 }
