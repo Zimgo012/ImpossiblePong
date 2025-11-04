@@ -13,5 +13,12 @@ UCLASS()
 class JRBPONG_API UCreditsWidget : public UUserWidget
 {
 	GENERATED_BODY()
-	
+
+	virtual bool Initialize() override;
+
+	UFUNCTION()
+	void OnQuitButtonClick();
+
+	UPROPERTY(meta = (BindWidget))
+	class UButton* QuitButton;
 };

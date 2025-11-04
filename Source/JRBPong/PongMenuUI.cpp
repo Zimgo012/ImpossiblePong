@@ -17,6 +17,9 @@ bool UPongMenuUI::Initialize()
 	if (QuitButton)
 		QuitButton->OnClicked.AddDynamic(this, &UPongMenuUI::OnQuitButtonClicked);
 
+	if (CreditsButton)
+		CreditsButton->OnClicked.AddDynamic(this, &UPongMenuUI::OnCreditsButtonClicked);
+
 	return true;
 }
 
@@ -36,5 +39,6 @@ void UPongMenuUI::OnQuitButtonClicked()
 void UPongMenuUI::OnCreditsButtonClicked()
 {
 
-	//Switch to another Widget
+	RemoveFromParent();
+	UGameplayStatics::OpenLevel(this,FName("Credits"));
 }
